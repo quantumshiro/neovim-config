@@ -25,12 +25,40 @@ require('jetpack.packer').startup(function(use)
   use 'neovim/nvim-lspconfig'
   use 'nvim-lua/plenary.nvim'
   use 'andrewradev/switch.vim'
+  
+  -- Neo-tree file explorer
+  use {
+    'nvim-neo-tree/neo-tree.nvim',
+    branch = 'v3.x',
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      'nvim-tree/nvim-web-devicons',
+      'MunifTanjim/nui.nvim'
+    }
+  }
+  use 'nvim-tree/nvim-web-devicons'
+  use 'MunifTanjim/nui.nvim'
 end)
 
 -- Colorscheme
 vim.cmd('colorscheme tokyonight')
 
+-- Neo-tree configuration (only load if plugin is installed)
+local ok, neotree = pcall(require, 'neo-tree')
+if ok then
+  neotree.setup({
+    filesystem = {
+      window = {
+        width = 30,
+      }
+    }
+  })
+end
+
 -- Key mapping
 vim.keymap.set('i', '<CR>', function()
   return vim.fn['coc#pum#visible']() == 1 and vim.fn['coc#pum#confirm']() or '<CR>'
 end, {silent = true, expr = true})
+
+-- Neo-tree key mapping
+vim.keymap.set('n', '<C-n>', ':Neotree filesystem reveal left<CR>')
